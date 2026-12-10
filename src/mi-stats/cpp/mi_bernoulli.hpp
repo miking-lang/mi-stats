@@ -6,8 +6,8 @@
 
 #include "./mi_rng.hpp"
 
-inline double mi_bernoulli_lpmf(int n, double theta) {
-  return stan::math::bernoulli_lpmf(n, theta);
+inline double mi_bernoulli_lpmf(int y, double theta) {
+  return stan::math::bernoulli_lpmf(y, theta);
 }
 
 inline int mi_bernoulli_rng(double theta, mi_rng &rng) {

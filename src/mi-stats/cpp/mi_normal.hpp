@@ -6,8 +6,8 @@
 
 #include "./mi_rng.hpp"
 
-inline double mi_normal_lpdf(double x, double mu, double sigma) {
-   return stan::math::normal_lpdf(x, mu, sigma);
+inline double mi_normal_lpdf(double y, double mu, double sigma) {
+   return stan::math::normal_lpdf(y, mu, sigma);
 }
 
 inline double mi_normal_rng(double mu, double sigma, mi_rng &rng) {
