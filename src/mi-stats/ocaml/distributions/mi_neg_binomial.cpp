@@ -1,8 +1,8 @@
 #ifndef MI_NEG_BINOMIAL_CPP
 #define MI_NEG_BINOMIAL_CPP
 
-#include "../cpp/mi_neg_binomial.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_neg_binomial.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
 
 extern "C" CAMLprim double mi_neg_binomial_lpmf_unwrapped(intnat n, double alpha, double beta) {

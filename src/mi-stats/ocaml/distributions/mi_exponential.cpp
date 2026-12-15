@@ -1,8 +1,8 @@
 #ifndef MI_EXPONENTIAL_CPP
 #define MI_EXPONENTIAL_CPP
 
-#include "../cpp/mi_exponential.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_exponential.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
 
 extern "C" CAMLprim double mi_exponential_lpdf_unwrapped(double y, double beta) {

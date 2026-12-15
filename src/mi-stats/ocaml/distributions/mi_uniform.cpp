@@ -1,8 +1,8 @@
 #ifndef MI_UNIFORM_CPP
 #define MI_UNIFORM_CPP
 
-#include "../cpp/mi_uniform.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_uniform.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
 
 extern "C" CAMLprim double mi_uniform_lpdf_unwrapped(double y, double alpha, double beta) {

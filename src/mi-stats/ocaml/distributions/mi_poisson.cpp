@@ -1,8 +1,8 @@
 #ifndef MI_POISSON_CPP
 #define MI_POISSON_CPP
 
-#include "../cpp/mi_poisson.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_poisson.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
 
 extern "C" CAMLprim double mi_poisson_lpmf_unwrapped(intnat n, double lambda) {

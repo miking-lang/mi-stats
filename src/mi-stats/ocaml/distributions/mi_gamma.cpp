@@ -1,8 +1,8 @@
 #ifndef MI_GAMMA_CPP
 #define MI_GAMMA_CPP
 
-#include "../cpp/mi_gamma.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_gamma.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
 
 extern "C" CAMLprim double mi_gamma_lpdf_unwrapped(double y, double alpha, double beta) {

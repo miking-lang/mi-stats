@@ -1,8 +1,8 @@
 #ifndef MI_BETA_CPP
 #define MI_BETA_CPP
 
-#include "../cpp/mi_beta.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_beta.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
 
 extern "C" CAMLprim double mi_beta_lpdf_unwrapped(double theta, double alpha, double beta) {

@@ -1,8 +1,8 @@
 #ifndef MI_DISCRETE_RANGE_CPP
 #define MI_DISCRETE_RANGE_CPP
 
-#include "../cpp/mi_discrete_range.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_discrete_range.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
 
 extern "C" CAMLprim double mi_discrete_range_lpmf_unwrapped(intnat y, intnat lower, intnat upper) {

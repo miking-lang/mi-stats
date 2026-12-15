@@ -1,10 +1,10 @@
 #ifndef MI_MULTINOMIAL_CPP
 #define MI_MULTINOMIAL_CPP
 
-#include "../cpp/mi_multinomial.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_multinomial.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
-#include "./mi_vector_conv.cpp"
+#include "../utils/mi_vector_conv.cpp"
 
 extern "C" CAMLprim double mi_multinomial_lpmf_unwrapped(value y, value theta) {
   return mi_catch([&] { return mi_multinomial_lpmf(arrayi2vector(y), arrayf_view(theta)); });

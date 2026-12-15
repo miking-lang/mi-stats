@@ -1,8 +1,8 @@
 #ifndef MI_NORMAL_CPP
 #define MI_NORMAL_CPP
 
-#include "../cpp/mi_normal.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_normal.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
 
 extern "C" CAMLprim double mi_normal_lpdf_unwrapped(double y, double mu, double sigma) {

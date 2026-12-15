@@ -1,8 +1,8 @@
 #ifndef MI_BINOMIAL_CPP
 #define MI_BINOMIAL_CPP
 
-#include "../cpp/mi_binomial.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_binomial.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
 
 extern "C" CAMLprim double mi_binomial_lpmf_unwrapped(intnat n, intnat N, double theta) {

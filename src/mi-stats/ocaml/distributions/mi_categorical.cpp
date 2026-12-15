@@ -1,10 +1,10 @@
 #ifndef MI_CATEGORICAL_CPP
 #define MI_CATEGORICAL_CPP
 
-#include "../cpp/mi_categorical.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_categorical.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
-#include "./mi_vector_conv.cpp"
+#include "../utils/mi_vector_conv.cpp"
 
 extern "C" CAMLprim double mi_categorical_lpmf_unwrapped(intnat n, value theta) {
   return mi_catch([&] { return mi_categorical_lpmf(n, arrayf_view(theta)); });

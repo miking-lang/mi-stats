@@ -7,7 +7,7 @@
 #include <caml/custom.h>
 #include <caml/fail.h>
 
-#include "../cpp/mi_rng.hpp"
+#include "../../cpp/distributions/mi_rng.hpp"
 
 // Get an lvalue for an rng thing from an OCaml value
 #define Mi_rng_val(v) (*(mi_rng*)Data_custom_val(v))

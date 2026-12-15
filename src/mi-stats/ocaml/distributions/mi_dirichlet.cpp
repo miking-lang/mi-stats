@@ -1,10 +1,10 @@
 #ifndef MI_DIRICHLET_CPP
 #define MI_DIRICHLET_CPP
 
-#include "../cpp/mi_dirichlet.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_dirichlet.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
-#include "./mi_vector_conv.cpp"
+#include "../utils/mi_vector_conv.cpp"
 
 extern "C" CAMLprim double mi_dirichlet_lpdf_unwrapped(value theta, value alpha) {
   return mi_catch([&] { return mi_dirichlet_lpdf(arrayf_view(theta), arrayf_view(alpha)); });

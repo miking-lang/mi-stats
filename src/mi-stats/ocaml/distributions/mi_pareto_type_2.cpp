@@ -1,8 +1,8 @@
 #ifndef MI_PARETO_TYPE_2_CPP
 #define MI_PARETO_TYPE_2_CPP
 
-#include "../cpp/mi_pareto_type_2.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_pareto_type_2.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
 
 extern "C" CAMLprim double mi_pareto_type_2_lpdf_unwrapped(double y, double mu, double lambda, double alpha) {

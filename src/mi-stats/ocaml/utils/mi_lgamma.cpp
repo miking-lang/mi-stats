@@ -1,7 +1,7 @@
 #ifndef MI_LGAMMA_CPP
 #define MI_LGAMMA_CPP
 
-#include "../cpp/mi_lgamma.hpp"
+#include "../../cpp/utils/mi_lgamma.hpp"
 #include "./mi_error.cpp"
 
 #include <caml/mlvalues.h>

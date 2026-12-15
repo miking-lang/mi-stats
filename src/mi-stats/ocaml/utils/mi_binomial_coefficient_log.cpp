@@ -1,7 +1,7 @@
 #ifndef MI_BINOMIAL_COEFFICIENT_LOG_CPP
 #define MI_BINOMIAL_COEFFICIENT_LOG_CPP
 
-#include "../cpp/mi_binomial_coefficient_log.hpp"
+#include "../../cpp/utils/mi_binomial_coefficient_log.hpp"
 #include "./mi_error.cpp"
 
 #include <caml/mlvalues.h>

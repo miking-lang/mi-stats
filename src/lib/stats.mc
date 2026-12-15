@@ -564,7 +564,7 @@ with  miStatsSetSeed 0; bernoulliSample 0.5; normalSample 0. 1. in
 
 -- We only provide one sampler that is not based on Stan's samplers,
 -- namely gamma, which is indirectly used in several other
--- distributions. See `cpp/mi_rng.hpp` for more details on why and how
+-- distributions. See `cpp/distributions/mi_rng.hpp` for more details on why and how
 -- this is done. Here we test that we actually use our implementation
 -- rather than that of Stan by checking an exact sample return with a
 -- known seed. Boost would give `1.2164267802570086`.

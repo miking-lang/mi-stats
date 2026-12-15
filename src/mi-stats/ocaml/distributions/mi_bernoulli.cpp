@@ -1,8 +1,8 @@
 #ifndef MI_BERNOULLI_CPP
 #define MI_BERNOULLI_CPP
 
-#include "../cpp/mi_bernoulli.hpp"
-#include "./mi_error.cpp"
+#include "../../cpp/distributions/mi_bernoulli.hpp"
+#include "../utils/mi_error.cpp"
 #include "./mi_rng.cpp"
 
 extern "C" CAMLprim double mi_bernoulli_lpmf_unwrapped(value y, double theta) {
