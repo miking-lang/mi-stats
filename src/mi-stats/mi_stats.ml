@@ -1,3 +1,6 @@
+(* Dense matrices and linear algebra, see `mi_linalg.ml`. *)
+module Mi_linalg = Mi_linalg
+
 type mi_rng
 
 external create_rng : int -> mi_rng = "mi_rng_create"

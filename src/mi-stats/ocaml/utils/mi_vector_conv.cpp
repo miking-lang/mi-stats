@@ -21,6 +21,13 @@ Eigen::Map<const Eigen::ArrayXd> arrayf_view(value arrayf) {
     reinterpret_cast<const double *>(arrayf), Wosize_val(arrayf) / Double_wosize);
 }
 
+// The elements of an OCaml float array, without copying. The same
+// caveat as for `arrayf_view` applies. An empty array is the shared
+// atom, whose (empty) data must not be accessed.
+inline double *arrayf_data(value arrayf) {
+  return reinterpret_cast<double *>(arrayf);
+}
+
 std::vector<int> arrayi2vector(value arrayi) {
   std::vector<int> vec;
   vec.reserve(Wosize_val(arrayi));

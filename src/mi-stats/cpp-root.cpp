@@ -18,5 +18,8 @@
 #include "./cpp/distributions/mi_rng.hpp"
 #include "./cpp/distributions/mi_standard_gamma.hpp"
 #include "./cpp/distributions/mi_uniform.hpp"
+#include "./cpp/linalg/mi_linalg_dense.hpp"
+#include "./cpp/linalg/mi_linalg_expm.hpp"
+#include "./cpp/linalg/mi_linalg_rate.hpp"
 #include "./cpp/utils/mi_binomial_coefficient_log.hpp"
 #include "./cpp/utils/mi_lgamma.hpp"

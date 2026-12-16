@@ -1,7 +1,7 @@
 (library
  (name mi_stats)
  (public_name mi_stats)
- (modules mi_stats)
+ (modules mi_stats mi_linalg)
  (foreign_stubs
   (language cxx)
   (names ocaml-root)

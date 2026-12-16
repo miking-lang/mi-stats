@@ -27,15 +27,17 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   meta = with lib; {
-    description     = "Statistics functions for Miking, implemented using Stan Math";
+    description     = "Statistics functions and linear algebra for Miking, implemented using Stan Math";
     homepage        = "https://miking.org";
     license         = with licenses; [ mit bsd3 boost mpl20 ];
     longDescription = ''
-      An OCaml library (`mi_stats`) of statistics functions, wrapping
-      parts of the Stan Math library, together with mcore files
-      exposing them as externals (`mi-stats::stats.mc`) and a map of
-      their OCaml implementations (`mi-stats::stats.ext-ocaml.mc`)
-      that a compiler can pass to `compileMCore`.
+      An OCaml library (`mi_stats`) of statistics functions and dense
+      linear algebra, wrapping parts of the Stan Math library and
+      Eigen, together with mcore files exposing them as externals
+      (`mi-stats::stats.mc`, `mi-stats::linalg.mc`) and maps of their
+      OCaml implementations (`mi-stats::stats.ext-ocaml.mc`,
+      `mi-stats::linalg.ext-ocaml.mc`) that a compiler can pass to
+      `compileMCore`.
     '';
   };
 })
