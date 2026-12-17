@@ -9,6 +9,14 @@
 --
 -- The generated OCaml code depends on the `mi_stats` OCaml library,
 -- which must thus be findable by `ocamlfind` (e.g., via `OCAMLPATH`).
+--
+-- Sequences are passed to and from OCaml unconverted (`tyunknown_`),
+-- as `Boot.Intrinsics.Mseq.t`, rather than as `otyarray_`, which
+-- would copy them: `Mseq.Helpers.to_array` flattens a sequence
+-- without copying when it already is (or can be collapsed into) a
+-- single array, and the C++ stubs only read their inputs, so sharing
+-- the array is safe. Results are fresh arrays, wrapped without a copy
+-- by `Mseq.Helpers.of_array`.
 
 include "map.mc"
 include "string.mc"
@@ -90,15 +98,15 @@ let miStatsExtMap =
       }
     ]),
     ("externalCategoricalLogPmf", [
-      { expr = "Mi_stats.mi_categorical_lpmf",
-        ty = tyarrows_ [tyint_, otyarray_ tyfloat_, tyfloat_],
+      { expr = "(fun x p -> Mi_stats.mi_categorical_lpmf x (Boot.Intrinsics.Mseq.Helpers.to_array p))",
+        ty = tyarrows_ [tyint_, tyunknown_, tyfloat_],
         libraries = ["mi_stats"],
         cLibraries = []
       }
     ]),
     ("externalCategoricalSample", [
-      { expr = "Mi_stats.mi_categorical_rng_",
-        ty = tyarrows_ [otyarray_ tyfloat_, tyint_],
+      { expr = "(fun p -> Mi_stats.mi_categorical_rng_ (Boot.Intrinsics.Mseq.Helpers.to_array p))",
+        ty = tyarrows_ [tyunknown_, tyint_],
         libraries = ["mi_stats"],
         cLibraries = []
       }
@@ -125,15 +133,15 @@ let miStatsExtMap =
       }
     ]),
     ("externalDirichletLogPdf", [
-      { expr = "Mi_stats.mi_dirichlet_lpdf",
-        ty = tyarrows_ [otyarray_ tyfloat_, otyarray_ tyfloat_, tyfloat_],
+      { expr = "(fun theta alpha -> Mi_stats.mi_dirichlet_lpdf (Boot.Intrinsics.Mseq.Helpers.to_array theta) (Boot.Intrinsics.Mseq.Helpers.to_array alpha))",
+        ty = tyarrows_ [tyunknown_, tyunknown_, tyfloat_],
         libraries = ["mi_stats"],
         cLibraries = []
       }
     ]),
     ("externalDirichletSample", [
-      { expr = "Mi_stats.mi_dirichlet_rng_",
-        ty = tyarrows_ [otyarray_ tyfloat_, otyarray_ tyfloat_],
+      { expr = "(fun alpha -> Boot.Intrinsics.Mseq.Helpers.of_array (Mi_stats.mi_dirichlet_rng_ (Boot.Intrinsics.Mseq.Helpers.to_array alpha)))",
+        ty = tyarrows_ [tyunknown_, tyunknown_],
         libraries = ["mi_stats"],
         cLibraries = []
       }
@@ -188,15 +196,15 @@ let miStatsExtMap =
       }
     ]),    
     ("externalMultinomialLogPmf", [
-      { expr = "Mi_stats.mi_multinomial_lpmf",
-        ty = tyarrows_ [otyarray_ tyint_, otyarray_ tyfloat_, tyfloat_],
+      { expr = "(fun x p -> Mi_stats.mi_multinomial_lpmf (Boot.Intrinsics.Mseq.Helpers.to_array x) (Boot.Intrinsics.Mseq.Helpers.to_array p))",
+        ty = tyarrows_ [tyunknown_, tyunknown_, tyfloat_],
         libraries = ["mi_stats"],
         cLibraries = []
       }
     ]),
     ("externalMultinomialSample", [
-      { expr = "Mi_stats.mi_multinomial_rng_",
-        ty = tyarrows_ [otyarray_ tyfloat_, tyint_, otyarray_ tyint_],
+      { expr = "(fun p n -> Boot.Intrinsics.Mseq.Helpers.of_array (Mi_stats.mi_multinomial_rng_ (Boot.Intrinsics.Mseq.Helpers.to_array p) n))",
+        ty = tyarrows_ [tyunknown_, tyint_, tyunknown_],
         libraries = ["mi_stats"],
         cLibraries = []
       }
