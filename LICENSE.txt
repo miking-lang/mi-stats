@@ -1,5 +1,7 @@
 mi-stats is licensed under the MIT license. Vendored third-party code under
 `src/mi-stats/vendor` is covered by the licenses in `src/mi-stats/licenses`.
+`src/mi-stats/cpp/distributions/mi_standard_gamma.hpp` is derived from NumPy and
+is covered by the BSD 3-clause license reproduced in that file.
 
 Copyright 2017-2021 David Broman
 
